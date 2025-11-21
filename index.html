@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007BFF;
+            --text-color: #333;
+            --bg-color: #fff;
+            --light-gray: #f4f4f4;
+            --gray-border: #ddd;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 2rem;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; }
+        h3 { font-size: 1.5rem; }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .button, .cta-button {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover, .cta-button:hover {
+            background: #0056b3;
+        }
+
+        /* Header & Navbar */
+        header {
+            background: var(--bg-color);
+            color: var(--text-color);
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--light-gray);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+        }
+        .hero-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--bg-color);
+        }
+        #about .container {
+            max-width: 800px;
+        }
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .skill {
+            background: var(--light-gray);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Projects Section */
+        #projects {
+            background: var(--light-gray);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .project-card {
+            background: #fff;
+            border: 1px solid var(--gray-border);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .project-card img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 1rem;
+        }
+        .project-card .button {
+            margin: 0.5rem;
+        }
+
+        /* Contact Section */
+        #contact form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        #contact input, #contact textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border: 1px solid var(--gray-border);
+            font-family: 'Poppins', sans-serif;
+        }
+        #contact button {
+            align-self: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+        }
+        .social-links a {
+            color: #fff;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content h2 { font-size: 1.5rem; }
+            nav { flex-direction: column; }
+            nav ul { margin-top: 1rem; }
+            nav ul li { margin: 0 0.8rem; }
+        }
+
+        @media(min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(min-width: 992px) {
+            .projects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Your Name</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="hero-content">
+                <h1>[Your Name Here]</h1>
+                <h2>[Your Professional Title Here]</h2>
+                <p>A short, 1-2 sentence bio goes here. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="#projects" class="cta-button">View My Work</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <p>A 2-3 paragraph detailed description of my background, passion, and skills. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <h3>My Skills</h3>
+            <div class="skills-container">
+                <div class="skill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 3L6 21L12 23L18 21L20 3H4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>HTML</span></div>
+                <div class="skill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 3L6 21L12 23L18 21L20 3H4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 7H17L16 17L12 19L8 17L7.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CSS</span></div>
+                <div class="skill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9L14 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>JavaScript</span></div>
+                <div class="skill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 22V15C15 13.8954 14.1046 13 13 13H11C9.89543 13 9 13.8954 9 15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 2V9C9 10.1046 9.89543 11 11 11H13C14.1046 11 15 10.1046 15 9V2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Python</span></div>
+                 <div class="skill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2L18 6L14 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2L6 6L10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 14L18 18L14 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14L6 18L10 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Excel VBA</span></div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/300" alt="Project 1">
+                    <h3>Project Title 1</h3>
+                    <p>Brief description of the project. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <a href="#" class="button">Live Demo</a>
+                    <a href="#" class="button">GitHub</a>
+                </div>
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/300" alt="Project 2">
+                    <h3>Project Title 2</h3>
+                    <p>Brief description of the project. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <a href="#" class="button">Live Demo</a>
+                    <a href="#" class="button">GitHub</a>
+                </div>
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/300" alt="Project 3">
+                    <h3>Project Title 3</h3>
+                    <p>Brief description of the project. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <a href="#" class="button">Live Demo</a>
+                    <a href="#" class="button">GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get in Touch</h2>
+            <form>
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="button">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 8C17.1046 8 18 7.10457 18 6C18 4.89543 17.1046 4 16 4C14.8954 4 14 4.89543 14 6C14 7.10457 14.8954 8 16 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 21V9H10V21H6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 21V13.5C14 11.5 16 11.5 16 13.5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 19C9 20.1046 9.89543 21 11 21H13C14.1046 21 15 20.1046 15 19V18C15 16.8954 14.1046 16 13 16H11C9.89543 16 9 16.8954 9 18V19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16V12C12 10.3431 13.3431 9 15 9H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12H9.5C7.84315 12 6.5 10.6569 6.5 9V5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3C22.0424 3.67578 20.9821 4.19219 19.86 4.54C21.0113 3.99121 21.8489 3.01328 22.24 1.84C21.1413 2.50391 19.9575 2.98164 18.71 3.26C17.6599 2.10391 16.0352 1.5 14.34 1.5C11.0963 1.5 8.5 4.09629 8.5 7.34C8.5 7.82812 8.55625 8.30469 8.66563 8.76C5.16406 8.58242 2.10625 6.9418 0.5 4.5C0.071875 5.28125 -0.153125 6.17344 -0.153125 7.10469C-0.153125 8.9418 0.778125 10.5664 2.22813 11.51C1.39063 11.4871 0.584375 11.2621 -0.153125 10.86V10.92C-0.153125 13.4141 1.63437 15.4805 4.03437 15.93C3.59687 16.0492 3.13437 16.1117 2.65937 16.1117C2.33437 16.1117 2.01875 16.0887 1.7125 16.0344C2.37656 18.0609 4.29687 19.4984 6.57812 19.54C4.80312 20.9141 2.59375 21.7516 0.171875 21.7516C-0.215625 21.7516 -0.603125 21.7285 -0.98125 21.682C1.35 23.2328 4.10312 24.15 7.07187 24.15C14.3313 24.15 20.2406 18.4438 20.2406 13.5C20.2406 13.275 20.2313 13.05 20.2125 12.825C20.9937 12.2484 21.6797 11.5406 22.24 10.72C21.5156 11.0453 20.7437 11.2703 19.9313 11.38C20.7594 10.8883 21.3937 10.082 21.6797 9.15C20.9469 9.5875 20.1406 9.9125 19.2813 10.11C18.5719 9.35859 17.5813 8.87109 16.4813 8.87109C14.4156 8.87109 12.75 10.5367 12.75 12.6023C12.75 12.918 12.7813 13.2242 12.8438 13.5117C15.9281 13.3531 18.6125 11.8969 20.3781 9.61406C19.9688 10.3234 19.7438 11.1609 19.7438 12.0469C19.7438 13.2891 20.3781 14.3984 21.3687 15.0625C20.6937 15.0406 20.0375 14.8578 19.4516 14.5609V14.61C19.4516 16.5391 20.8422 18.1547 22.7109 18.55C22.2734 18.6695 21.8016 18.732 21.3141 18.732C21.0187 18.732 20.7328 18.709 20.4562 18.6547C20.9828 20.2609 22.5078 21.4016 24.3125 21.4391C22.9531 22.5109 21.2469 23.1672 19.3875 23.1672C18.9688 23.1672 18.55 23.1441 18.1406 23.0977C19.8891 24.207 22.0141 24.893 24.3125 24.893C32.7313 24.893 37.5 18.1859 37.5 12.4484C37.5 12.2141 37.4906 11.9797 37.4719 11.7453C38.3578 11.1016 39.1187 10.3109 39.6797 9.40156C38.8672 9.75938 38.0016 9.99375 37.0953 10.0969C38.0016 9.53594 38.6781 8.64375 39.0031 7.62188C38.1656 8.11328 37.2453 8.48125 36.2625 8.6875C35.4813 7.84063 34.3625 7.28906 33.1281 7.28906C30.8125 7.28906 28.9344 9.16719 28.9344 11.4828C28.9344 11.8305 28.9656 12.168 29.0281 12.4953C25.4625 12.3281 22.2531 10.6047 20.1406 8.08125C19.6656 8.87109 19.4094 9.80234 19.4094 10.7852C19.4094 12.2109 20.1703 13.4844 21.2891 14.2359C20.5781 14.2141 19.8984 14.0109 19.2937 13.6859V13.7391C19.2937 15.9313 20.8531 17.7539 22.9531 18.1938C22.4859 18.3219 21.9875 18.3844 21.4687 18.3844C21.1437 18.3844 20.8281 18.3516 20.5219 18.2969C21.0812 20.1289 22.775 21.4195 24.8125 21.4688C23.2734 22.6844 21.3125 23.4195 19.1875 23.4195C18.7375 23.4195 18.2969 23.3965 17.8687 23.35C19.8281 24.5844 22.1531 25.35 24.8125 25.35C33.9125 25.35 39 18.8938 39 13.4391C39 13.1953 38.9906 12.9609 38.9719 12.7266C39.9281 12.0406 40.7563 11.1891 41.4313 10.2094Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <p>&copy; 2025 [Your Name Here]</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
